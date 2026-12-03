@@ -1,0 +1,16 @@
+TUTORIAL - CENARIO 3 (Apache)
+Objetivo: medir o desempenho do Apache com 10.000 requisicoes (100 simultaneas) para uma pagina HTML pequena em Debian (VirtualBox, disco local).
+
+1. Instalar os pacotes:
+   sudo apt install nginx apache2 apache2-utils sysstat
+2. Criar o arquivo de teste:
+   echo '<h1>Teste</h1>' | sudo tee /var/www/html/pequeno.html
+3. Deixar somente o Apache ativo (ambos usam a porta 80):
+   sudo systemctl stop nginx && sudo systemctl start apache2
+4. Executar a entrada (10 repeticoes):
+   sudo LC_ALL=C ./algoritmo_entrada_cenario3.sh
+   Comando medido: ab -n 10000 -c 100 http://localhost/pequeno.html
+5. Extrair as metricas:
+   ./algoritmo_saida_cenario3.sh   (gera saida.csv)
+6. Metricas coletadas: trocas de contexto voluntarias e involuntarias (/proc/PID/status dos processos), tempo (time e ab), requisicoes por segundo (ab) e leitura/escrita em disco (pidstat -d).
+7. Calcular media e desvio padrao das 10 repeticoes.
