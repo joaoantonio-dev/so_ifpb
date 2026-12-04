@@ -1,0 +1,7 @@
+Linux 6.12.111+deb13-amd64 (debian) 	03/12/2026 	_x86_64_	(3 CPU)
+
+20:46:01      UID       PID   kB_rd/s   kB_wr/s kB_ccwr/s iodelay  Command
+20:46:02       33       818      0,00    176,47      0,00       0  apache2
+20:46:02       33       819      0,00    196,08      0,00       0  apache2
+20:46:02       33      3721      0,00    231,37      0,00       0  apache2
+20:46:02       33      3826      0,00    101,96      0,00       0  apache2
