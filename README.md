@@ -20,6 +20,7 @@ sudo apt install nginx apache2 apache2-utils sysstat
 
 ```bash
 echo '<h1>Teste</h1>' | sudo tee /var/www/html/pequeno.html
+```
 
 # 4. Criar o arquivo grande de 10 MB
 sudo dd if=/dev/urandom of=/var/www/html/grande.bin bs=1M count=10
