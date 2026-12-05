@@ -200,70 +200,66 @@ ls -lh ~/cenario2
 
 ---
 
-# COMO EXECUTAR OS CENÁRIOS 3 E 4
+# COMO EXECUTAR O CENÁRIO 3
 
-## CENÁRIOS 3 E 4 - APACHE
+## CENÁRIO 3 - APACHE
 
-Responsável: Carlos Kauan Lima do Amaral.
+**10.000 requisições / 100 simultâneas**
 
-### ETAPA 1: Instalar os programas
+**Responsável:** Carlos Kauan Lima do Amaral.
+
+### 1. Atualizar o sistema e instalar os programas
 
 ```bash
 sudo apt update
-sudo apt install nginx apache2 apache2-utils sysstat
+sudo apt install -y nginx apache2 apache2-utils sysstat
 ```
 
-### ETAPA 2: Criar os arquivos de teste
+### 2. Criar a página HTML pequena
 
 ```bash
 echo '<h1>Teste</h1>' | sudo tee /var/www/html/pequeno.html
-
-sudo dd if=/dev/urandom of=/var/www/html/grande.bin bs=1M count=10
 ```
 
-### ETAPA 3: Deixar somente o Apache ligado
+### 3. Ativar somente o Apache
 
 ```bash
 sudo systemctl stop nginx
 sudo systemctl start apache2
+```
 
+### 4. Verificar se a página está funcionando
+
+```bash
 curl -I http://localhost/pequeno.html
 ```
 
 O resultado deve mostrar `200 OK`.
 
-### ETAPA 4: Medir uma rodada
-
-**1. Troca de contexto ANTES (anote os números):**
+### 5. Criar pasta para guardar os resultados
 
 ```bash
-for p in $(pgrep -x apache2); do
-    grep ctxt_switches /proc/$p/status
-done
+mkdir -p ~/cenario3
+cd ~/cenario3
 ```
 
-**2. Ligar o pidstat em segundo plano (mede o disco):**
+### 6. Executar 10 repetições do Cenário 3
 
 ```bash
-pidstat -d -C "nginx|apache2" 1 > pidstat.txt &
-```
+for i in $(seq 1 10); do
 
-**3. Rodar os testes com medição de tempo:**
+    echo "===== REPETICAO $i ====="
 
-```bash
-# Ambiente 3 (página pequena)
-time ab -n 10000 -c 100 http://localhost/pequeno.html
+    # Registrar trocas de contexto antes do teste
+    for pid in $(pgrep -x apache2); do
+        if [ -r "/proc/$pid/status" ]; then
+            echo "PID: $pid"
+            grep -E '^(voluntary_ctxt_switches|nonvoluntary_ctxt_switches):' /proc/$pid/status
+        fi
+    done | tee contexto_antes_$i.txt
 
-# Ambiente 4 (arquivo grande)
-time ab -n 500 -c 10 http://localhost/grande.bin
-```
+    # Iniciar monitoramento de disco
+    pidstat -d -C "nginx|apache2" 1 > disco_$i.txt &
+    MONITOR_PID=$!
 
-**4. Parar o pidstat:**
-
-```bash
-kill %1
-```
-
-**5. Troca de contexto DEPOIS:**
-
-Repita o comando do item 1 e calcule a diferença entre os valores posteriores e anteriores (depois − antes).
+    # Executar
