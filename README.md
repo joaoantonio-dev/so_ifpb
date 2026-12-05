@@ -4,9 +4,8 @@
 Trabalho de Sistemas Operacionais - IFPB
 Equipe: João Antônio Costa Rodrigues (Nginx, cenários 1 e 2) e Carlos Kauan Lima do Amaral (Apache, cenários 3 e 4)
 
-# COMO EXECUTAR CENARIO 1
-
 # ==========================================
+# COMO EXECUTAR CENARIO 1
 # CENARIO 1 - NGINX
 # 10.000 requisicoes / 100 simultaneas
 # ==========================================
@@ -74,10 +73,9 @@ done
 # 9. Mostrar os arquivos gerados
 ls -lh ~/cenario1
 
-# COMO EXECUTAR CENARIO 2
-
 
 # ==========================================
+# COMO EXECUTAR CENARIO 2
 # CENARIO 2 - NGINX
 # 500 requisicoes / 10 simultaneas
 # Arquivo grande de 10 MB
@@ -145,7 +143,7 @@ done
 ls -lh ~/cenario2
 
 
-------------------------------------------------------------------------------------------------------------------------------------------------------------
+# ==========================================
 
 # Passo a passo resumido (Apache, ambientes 3 e 4)
 Etapa 1: Instalar
