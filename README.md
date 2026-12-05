@@ -4,7 +4,7 @@
 Trabalho de Sistemas Operacionais - IFPB
 Equipe: João Antônio Costa Rodrigues (Nginx, cenários 1 e 2) e Carlos Kauan Lima do Amaral (Apache, cenários 3 e 4)
 
-## COMO EXECUTAR CENARIO 1
+# COMO EXECUTAR CENARIO 1
 
 # ==========================================
 # CENARIO 1 - NGINX
@@ -73,3 +73,5 @@ done
 
 # 9. Mostrar os arquivos gerados
 ls -lh ~/cenario1
+
+# COMO EXECUTAR CENARIO 2
