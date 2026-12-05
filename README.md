@@ -16,7 +16,9 @@ sudo apt update
 # 2. Instalar os programas necessarios
 sudo apt install nginx apache2 apache2-utils sysstat
 
-# 3. Criar a pagina HTML pequena
+### 3. Criar a página HTML pequena
+
+```bash
 echo '<h1>Teste</h1>' | sudo tee /var/www/html/pequeno.html
 
 # 4. Criar o arquivo grande de 10 MB
