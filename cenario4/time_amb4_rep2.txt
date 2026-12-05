@@ -1,0 +1,10 @@
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Completed 400 requests
+Completed 500 requests
+Finished 500 requests
+
+real	0m3,561s
+user	0m0,256s
+sys	0m3,251s
