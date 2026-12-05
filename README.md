@@ -145,7 +145,9 @@ ls -lh ~/cenario2
 
 # ==========================================
 
-# Passo a passo resumido (Apache, ambientes 3 e 4)
+# COMO EXECUTAR CENARIO 3 E 4
+
+# ==========================================
 Etapa 1: Instalar
 sudo apt update
 sudo apt install nginx apache2 apache2-utils sysstat
