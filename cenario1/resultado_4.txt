@@ -1,0 +1,57 @@
+This is ApacheBench, Version 2.3 <$Revision$>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient)
+Completed 1000 requests
+Completed 2000 requests
+Completed 3000 requests
+Completed 4000 requests
+Completed 5000 requests
+Completed 6000 requests
+Completed 7000 requests
+Completed 8000 requests
+Completed 9000 requests
+Completed 10000 requests
+Finished 10000 requests
+
+
+Server Software:        nginx
+Server Hostname:        localhost
+Server Port:            80
+
+Document Path:          /pequeno.html
+Document Length:        15 bytes
+
+Concurrency Level:      100
+Time taken for tests:   1.105 seconds
+Complete requests:      10000
+Failed requests:        0
+Total transferred:      2380000 bytes
+HTML transferred:       150000 bytes
+Requests per second:    9048.79 [#/sec] (mean)
+Time per request:       11.051 [ms] (mean)
+Time per request:       0.111 [ms] (mean, across all concurrent requests)
+Transfer rate:          2103.14 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    5   1.4      4      12
+Processing:     1    6   2.2      6      26
+Waiting:        0    5   1.9      4      21
+Total:          3   11   2.2     11      29
+
+Percentage of the requests served within a certain time (ms)
+  50%     11
+  66%     12
+  75%     12
+  80%     12
+  90%     13
+  95%     14
+  98%     16
+  99%     19
+ 100%     29 (longest request)
+
+real	0m1,123s
+user	0m0,047s
+sys	0m0,792s
