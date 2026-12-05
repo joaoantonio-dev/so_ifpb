@@ -1,0 +1,31 @@
+Passo a passo resumido (Apache, ambientes 3 e 4)
+Etapa 1: Instalar
+sudo apt update
+sudo apt install nginx apache2 apache2-utils sysstat
+Etapa 2: Criar os arquivos de teste
+echo '<h1>Teste</h1>' | sudo tee /var/www/html/pequeno.html
+sudo dd if=/dev/urandom of=/var/www/html/grande.bin bs=1M count=10
+Etapa 3: Deixar só o Apache ligado
+sudo systemctl stop nginx
+sudo systemctl start apache2
+curl -I http://localhost/pequeno.html
+O resultado deve mostrar 200 OK.
+
+Etapa 4: Medir uma rodada
+1. Troca de contexto ANTES (anote os números):
+
+for p in $(pgrep -x apache2); do grep ctxt_switches /proc/$p/status; done
+2. Ligar o pidstat em segundo plano (mede o disco):
+
+pidstat -d -C "nginx|apache2" 1 > pidstat.txt &
+3. Rodar o teste com tempo:
+
+# Ambiente 3 (página pequena)
+time ab -n 10000 -c 100 http://localhost/pequeno.html
+
+# Ambiente 4 (arquivo grande)
+time ab -n 500 -c 10 http://localhost/grande.bin
+4. Parar o pidstat:
+
+kill %1
+5. Troca de contexto DEPOIS: repita o comando do item 1 e calcule depois − antes.
