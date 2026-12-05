@@ -1,0 +1,52 @@
+This is ApacheBench, Version 2.3 <$Revision$>
+Copyright 1996 Adam Twiss, Zeus Technology Ltd, http://www.zeustech.net/
+Licensed to The Apache Software Foundation, http://www.apache.org/
+
+Benchmarking localhost (be patient)
+Completed 100 requests
+Completed 200 requests
+Completed 300 requests
+Completed 400 requests
+Completed 500 requests
+Finished 500 requests
+
+
+Server Software:        nginx
+Server Hostname:        localhost
+Server Port:            80
+
+Document Path:          /grande.bin
+Document Length:        10485760 bytes
+
+Concurrency Level:      10
+Time taken for tests:   2.582 seconds
+Complete requests:      500
+Failed requests:        0
+Total transferred:      5243004500 bytes
+HTML transferred:       5242880000 bytes
+Requests per second:    193.61 [#/sec] (mean)
+Time per request:       51.650 [ms] (mean)
+Time per request:       5.165 [ms] (mean, across all concurrent requests)
+Transfer rate:          1982622.87 [Kbytes/sec] received
+
+Connection Times (ms)
+              min  mean[+/-sd] median   max
+Connect:        0    0   0.1      0       1
+Processing:    41   51   4.8     50      68
+Waiting:        0    0   0.5      0       6
+Total:         41   52   4.8     50      68
+
+Percentage of the requests served within a certain time (ms)
+  50%     50
+  66%     51
+  75%     54
+  80%     55
+  90%     58
+  95%     62
+  98%     66
+  99%     67
+ 100%     68 (longest request)
+
+real	0m2,591s
+user	0m0,089s
+sys	0m2,217s
